@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Team profile | Paddock</title>
+    <meta name="description" content="Formula 1 constructor profile: titles, wins, line-up and championship history.">
+    <meta name="theme-color" content="#0d0f13">
+    <meta property="og:title" content="Team profile | Paddock">
+    <meta property="og:description" content="Formula 1 constructor profile: titles, wins, line-up and championship history.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>#team-hero{background:radial-gradient(800px 380px at 90% 0%,color-mix(in srgb,var(--c) 28%,transparent),transparent 60%),var(--bg)}#team-hero .kicker::before{background:var(--c)}</style>
+</head>
+<body data-page="teams">
+<main>
+    <section class="hero compact" id="team-hero" style="--c:var(--red)"><div class="wrap">
+        <div><p class="kicker" id="team-nat">Constructor</p><h1 id="team-name">Loading…</h1></div></div></section>
+    <section class="wrap section"><div id="team-profile-container"></div></section>
+</main>
+<noscript><div class="wrap section"><div class="state"><h3>JavaScript is required</h3><p>Paddock loads live Formula 1 data in your browser.</p></div></div></noscript>
+<script src="js/core.js"></script>
+<script src="js/api.js"></script>
+<script src="js/team.js"></script>
+</body>
+</html>

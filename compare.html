@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Compare | Paddock</title>
+    <meta name="description" content="Compare two Formula 1 drivers or teams head to head in any season.">
+    <meta name="theme-color" content="#0d0f13">
+    <meta property="og:title" content="Compare | Paddock">
+    <meta property="og:description" content="Compare two Formula 1 drivers or teams head to head in any season.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="compare">
+<main>
+    <section class="hero compact"><div class="wrap">
+        <div><p class="kicker">Season by season</p><h1>Head to <em>head.</em></h1><p class="lede">Pick a season, then any two drivers or teams from its standings.</p></div>
+    </div></section>
+    <section class="wrap section">
+        <div class="tabs" id="type-tabs" role="tablist"><button role="tab" data-type="driver" aria-selected="true">Drivers</button><button role="tab" data-type="team" aria-selected="false">Teams</button></div>
+        <div class="toolbar" style="margin-bottom:18px"><label for="cmp-season">Season</label><select class="select" id="cmp-season"></select></div>
+        <p id="data-status" class="status-line" role="status" aria-live="polite">Loading…</p>
+        <div class="grid cols-2" style="margin:16px 0 28px">
+            <div><label class="muted" id="label-a" for="sel-a" style="font-size:14px;display:block;margin-bottom:6px">First driver</label><select class="select field" id="sel-a" style="width:100%"></select></div>
+            <div><label class="muted" id="label-b" for="sel-b" style="font-size:14px;display:block;margin-bottom:6px">Second driver</label><select class="select field" id="sel-b" style="width:100%"></select></div></div>
+        <div id="compare-out"></div>
+    </section>
+</main>
+<noscript><div class="wrap section"><div class="state"><h3>JavaScript is required</h3><p>Paddock loads live Formula 1 data in your browser.</p></div></div></noscript>
+<script src="js/core.js"></script>
+<script src="js/api.js"></script>
+<script src="js/compare.js"></script>
+</body>
+</html>

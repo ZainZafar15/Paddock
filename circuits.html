@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Circuits | Paddock</title>
+    <meta name="description" content="Every Formula 1 circuit with location, lap length and past winners.">
+    <meta name="theme-color" content="#0d0f13">
+    <meta property="og:title" content="Circuits | Paddock">
+    <meta property="og:description" content="Every Formula 1 circuit with location, lap length and past winners.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="circuits">
+<main>
+    <section class="hero compact"><div class="wrap">
+        <div><p class="kicker">Venues</p><h1>Formula 1 <em>circuits.</em></h1><p class="lede">Every track that has hosted a world championship Grand Prix.</p></div>
+    </div></section>
+    <section class="wrap section">
+        <div class="sec-head"><h2>All circuits</h2><div class="toolbar"><input class="field" id="filter" type="search" placeholder="Search by circuit, city or country" aria-label="Filter circuits" style="width:280px;max-width:100%"></div></div>
+        <p id="data-status" class="status-line" role="status" aria-live="polite">Loading…</p><div style="height:14px"></div>
+        <div class="grid auto-grid" id="circuits-grid"></div>
+    </section>
+</main>
+<noscript><div class="wrap section"><div class="state"><h3>JavaScript is required</h3><p>Paddock loads live Formula 1 data in your browser.</p></div></div></noscript>
+<script src="js/core.js"></script>
+<script src="data/circuits-extra.js"></script>
+<script src="js/api.js"></script>
+<script src="js/circuits.js"></script>
+</body>
+</html>

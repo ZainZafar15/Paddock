@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Statistics | Paddock</title>
+    <meta name="description" content="All-time Formula 1 records: champions, wins, podiums, poles and season records.">
+    <meta name="theme-color" content="#0d0f13">
+    <meta property="og:title" content="Statistics | Paddock">
+    <meta property="og:description" content="All-time Formula 1 records: champions, wins, podiums, poles and season records.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="stats">
+<main>
+    <section class="hero compact"><div class="wrap">
+        <div><p class="kicker">Since 1950</p><h1>All-time <em>records.</em></h1><p class="lede">Champions, race wins and points across Formula 1 history, plus season-by-season records.</p></div>
+    </div></section>
+    <section class="wrap section">
+        <div class="tabs" role="tablist"><button role="tab" data-tab="champions" aria-selected="true">Champions</button><button role="tab" data-tab="records" aria-selected="false">All-time records</button><button role="tab" data-tab="seasons" aria-selected="false">Season records</button></div>
+        <div id="stats-body"></div>
+    </section>
+</main>
+<noscript><div class="wrap section"><div class="state"><h3>JavaScript is required</h3><p>Paddock loads live Formula 1 data in your browser.</p></div></div></noscript>
+<script src="js/core.js"></script>
+<script src="data/sample-data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/stats.js"></script>
+</body>
+</html>

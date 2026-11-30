@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Race Calendar | Paddock</title>
+    <meta name="description" content="The Formula 1 race calendar for every season, with weekend schedules and circuit information.">
+    <meta name="theme-color" content="#0d0f13">
+    <meta property="og:title" content="Race Calendar | Paddock">
+    <meta property="og:description" content="The Formula 1 race calendar for every season, with weekend schedules and circuit information.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="calendar">
+<main>
+    <section class="hero compact"><div class="wrap">
+        <div><p class="kicker">Every season</p><h1>Race <em>calendar.</em></h1><p class="lede">Every round of the season. Open a Grand Prix for its schedule, classification and circuit.</p></div>
+    </div></section>
+    <section class="wrap section">
+        <div class="sec-head"><h2>Grand Prix</h2><div class="toolbar"><label for="season-select" class="sr-only">Season</label><select class="select" id="season-select"></select></div></div>
+        <p id="data-status" class="status-line" role="status" aria-live="polite">Loading…</p><div style="height:14px"></div>
+        <div class="grid auto-grid" id="calendar-container"></div>
+    </section>
+</main>
+<noscript><div class="wrap section"><div class="state"><h3>JavaScript is required</h3><p>Paddock loads live Formula 1 data in your browser.</p></div></div></noscript>
+<script src="js/core.js"></script>
+<script src="js/api.js"></script>
+<script src="js/calendar.js"></script>
+</body>
+</html>

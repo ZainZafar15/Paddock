@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Driver profile | Paddock</title>
+    <meta name="description" content="Formula 1 driver profile: career statistics, championships and season-by-season results.">
+    <meta name="theme-color" content="#0d0f13">
+    <meta property="og:title" content="Driver profile | Paddock">
+    <meta property="og:description" content="Formula 1 driver profile: career statistics, championships and season-by-season results.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>.hero .wrap.profile-head{grid-template-columns:minmax(150px,260px) 1fr}@media(max-width:640px){.hero .wrap.profile-head{grid-template-columns:1fr}}#driver-hero{background:radial-gradient(800px 380px at 90% 0%,color-mix(in srgb,var(--c) 28%,transparent),transparent 60%),var(--bg)}</style>
+</head>
+<body data-page="drivers">
+<main>
+    <section class="hero" id="driver-hero" style="--c:var(--red)"><div class="wrap profile-head">
+        <div class="avatar" id="driver-avatar"><span class="ph" id="driver-initials"></span></div>
+        <div><p class="kicker" id="driver-kicker">Formula 1 driver</p><h1 id="driver-name">Loading…</h1><div id="driver-team"></div></div>
+    </div></section>
+    <section class="wrap section"><div id="driver-profile-container"></div></section>
+</main>
+<noscript><div class="wrap section"><div class="state"><h3>JavaScript is required</h3><p>Paddock loads live Formula 1 data in your browser.</p></div></div></noscript>
+<script src="js/core.js"></script>
+<script src="js/api.js"></script>
+<script src="js/driver.js"></script>
+</body>
+</html>

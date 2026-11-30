@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Paddock | Formula 1 standings, results and history</title>
+    <meta name="description" content="Formula 1 driver and constructor standings, race results, circuits and championship history. Free, fast and built for fans.">
+    <meta name="theme-color" content="#0d0f13">
+    <meta property="og:title" content="Paddock | Formula 1 standings, results and history">
+    <meta property="og:description" content="Formula 1 driver and constructor standings, race results, circuits and championship history. Free, fast and built for fans.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+<main>
+    <section class="hero"><div class="wrap">
+        <div>
+            <div class="lights" id="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <h1>Built for the <em>love of racing.</em></h1>
+            <p class="lede">Every driver. Every team. Every race. Follow the world of Formula 1 through live standings, race results and 75 years of championship history.</p>
+            <div class="btns"><a class="btn primary" href="#calendar">Explore the season</a><a class="btn ghost" href="drivers.html">View standings</a></div>
+        </div>
+        <aside class="panel" id="hero-panel" aria-live="polite"><div class="skel" style="height:190px"></div></aside>
+    </div></section>
+
+    <div class="wrap section">
+        <div class="sec-head"><h2>Championship overview</h2><div class="aside"><span id="data-status" class="status-line" role="status">Loading…</span></div></div>
+        <div class="grid cols-4">
+            <div class="tile"><div class="k">Drivers</div><div class="v" id="driver-count">--</div><div class="s">on the grid</div></div>
+            <div class="tile"><div class="k">Teams</div><div class="v" id="team-count">--</div><div class="s">constructors</div></div>
+            <div class="tile"><div class="k">Race rounds</div><div class="v" id="race-count">--</div><div class="s" id="race-done">&nbsp;</div></div>
+            <div class="tile accent"><div class="k">Championship leader</div><div class="v sm" id="leader-name">--</div><div class="s" id="leader-pts">&nbsp;</div></div>
+        </div>
+    </div>
+
+    <div class="wrap section"><div class="grid cols-2">
+        <section id="drivers"><div class="sec-head"><h2>Drivers</h2><div class="aside"><a class="more" href="drivers.html">Full standings</a></div></div><div class="tower" id="drivers-container"></div></section>
+        <section id="teams"><div class="sec-head"><h2>Constructors</h2><div class="aside"><a class="more" href="constructors.html">Full standings</a></div></div><div class="tower" id="teams-container"></div></section>
+    </div></div>
+
+    <section class="wrap section" id="results">
+        <div class="sec-head"><h2>Latest race</h2><div class="aside" id="latest-label"></div></div>
+        <div id="results-container"><div class="skel skel-card"></div></div>
+    </section>
+
+    <section class="wrap section" id="calendar">
+        <div class="sec-head"><h2>Race calendar</h2><div class="aside"><a class="more" href="calendar.html">Full calendar</a></div></div>
+        <div class="rail" id="race-container"></div>
+    </section>
+
+    <section class="wrap section" id="circuits">
+        <div class="sec-head"><h2>Circuits</h2><div class="aside"><a class="more" href="circuits.html">All circuits</a></div></div>
+        <div class="grid auto-grid" id="circuits-container"></div>
+    </section>
+</main>
+<noscript><div class="wrap section"><div class="state"><h3>JavaScript is required</h3><p>Paddock loads live Formula 1 data in your browser.</p></div></div></noscript>
+<script src="js/core.js"></script>
+<script src="data/sample-data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
