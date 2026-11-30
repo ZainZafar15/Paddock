@@ -190,7 +190,7 @@ a.card:hover { border-color: #3b4252; background: var(--surface-2); transform: t
 .pill.gold { color: #1b1403; background: var(--gold); border-color: var(--gold); }
 .race-card.next { border-color: var(--red); box-shadow: 0 0 0 1px var(--red) inset; }
 .race-card.past h3 { color: #cfd3db; }
-.rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(250px, 280px); gap: 14px; overflow-x: auto; padding: 4px 2px 16px; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(250px, 280px); gap: 14px; overflow-x: auto; padding: 4px 2px 16px; scroll-snap-type: x proximity;}
 .rail > * { scroll-snap-align: start; }
 
 .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 20px; overflow-x: auto; scrollbar-width: none; }
@@ -368,3 +368,32 @@ table.tbl { width: 100%; border-collapse: collapse; min-width: 560px; }
 }
 @media print { .navbar, footer, .search, .toolbar, .btns { display: none !important; } body { background: #fff; color: #000; } }
 @media (hover: none) { .search-btn kbd { display: none; } }
+
+/* ---------- Themed scrollbars (everywhere) ---------- */
+html { scrollbar-gutter: stable; }
+
+/* Chrome, Edge, Safari, Opera */
+*::-webkit-scrollbar { width: 12px; height: 12px; }
+*::-webkit-scrollbar-track { background: var(--bg); }
+*::-webkit-scrollbar-thumb {
+    background: var(--line);
+    border-radius: 10px;
+    border: 3px solid var(--bg);
+}
+*::-webkit-scrollbar-thumb:hover { background: var(--red); }
+*::-webkit-scrollbar-thumb:active { background: var(--red-2); }
+*::-webkit-scrollbar-corner { background: var(--bg); }
+
+/* Boxes with their own surface colour (tables, search, menus) */
+.tbl-wrap::-webkit-scrollbar-track,
+.search-list::-webkit-scrollbar-track,
+.picker .menu::-webkit-scrollbar-track { background: var(--surface); }
+.tbl-wrap::-webkit-scrollbar-thumb,
+.search-list::-webkit-scrollbar-thumb,
+.picker .menu::-webkit-scrollbar-thumb { border-color: var(--surface); }
+.tbl-wrap::-webkit-scrollbar-corner { background: var(--surface); }
+
+/* Firefox only (Chrome would otherwise ignore the styles above) */
+@supports (-moz-appearance: none) {
+    * { scrollbar-width: thin; scrollbar-color: var(--line) var(--bg); }
+}
