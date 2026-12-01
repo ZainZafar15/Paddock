@@ -1,5 +1,13 @@
 # PADDOCK
 
+[![Live Demo](https://img.shields.io/badge/Live-paddock--live.vercel.app-000000?logo=vercel&logoColor=white)](https://paddock-live.vercel.app/)
+[![Release](https://img.shields.io/github/v/release/ZainZafar15/Paddock?color=e10600)](https://github.com/ZainZafar15/Paddock/releases)
+[![Last Commit](https://img.shields.io/github/last-commit/ZainZafar15/Paddock?color=e10600)](https://github.com/ZainZafar15/Paddock/commits/main)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![Data](https://img.shields.io/badge/Data-Jolpica%20F1%20API-e10600)
+
 Formula 1 standings, results and history in one fast, free place. Pure HTML, CSS and JavaScript: no build step, no backend, no accounts, no ads.
 
 **Live Website:** https://paddock-live.vercel.app/
