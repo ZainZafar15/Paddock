@@ -85,7 +85,7 @@ function queue(task) {
         lastCall = Date.now();
         return task();
     });
-    chain = run.catch(() => {});
+    chain = run.catch(() => { });
     return run;
 }
 
@@ -260,6 +260,9 @@ function buildChrome() {
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
                     <span>Search</span><kbd>/</kbd>
                 </button>
+                <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme">
+                    <span id="theme-icon" aria-hidden="true">☀</span>
+                </button>
                 <button class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span></button>
             </div>
         </div>`;
@@ -298,7 +301,45 @@ function buildChrome() {
     window.addEventListener("resize", () => { if (innerWidth > 960) closeMenu(); });
     nav.addEventListener("click", e => { if (e.target.closest("a")) closeMenu(); });
 
+    initTheme();
     initSearch();
+}
+
+function initTheme() {
+    const toggle = document.querySelector("#theme-toggle");
+    const icon = document.querySelector("#theme-icon");
+
+    if (!toggle || !icon) return;
+
+    const savedTheme = localStorage.getItem("paddock-theme");
+    const theme = savedTheme === "light" ? "light" : "dark";
+
+    document.documentElement.dataset.theme = theme;
+    updateThemeButton();
+
+    toggle.addEventListener("click", () => {
+        const currentTheme = document.documentElement.dataset.theme;
+        const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+        document.documentElement.dataset.theme = newTheme;
+        localStorage.setItem("paddock-theme", newTheme);
+
+        updateThemeButton();
+    });
+
+    function updateThemeButton() {
+        const isDark = document.documentElement.dataset.theme === "dark";
+
+        icon.textContent = isDark ? "☀" : "☾";
+        toggle.setAttribute(
+            "aria-label",
+            isDark ? "Switch to light theme" : "Switch to dark theme"
+        );
+        toggle.setAttribute(
+            "title",
+            isDark ? "Switch to light theme" : "Switch to dark theme"
+        );
+    }
 }
 
 /* search index: drivers, constructors and circuits, cached for 30 days */
