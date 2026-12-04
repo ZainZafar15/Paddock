@@ -1,0 +1,43 @@
+{
+    "id": "/",
+    "name": "Paddock — Formula 1 Hub",
+    "short_name": "Paddock",
+    "description": "Formula 1 standings, results and history in one fast, free place.",
+    "start_url": "/index.html",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "any",
+    "background_color": "#0d0f13",
+    "theme_color": "#0d0f13",
+    "icons": [
+        {
+            "src": "/assets/images/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "/assets/images/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "/assets/images/icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ] ,
+    "screenshots": [
+        {
+            "src": "/assets/images/pwa-desktop.png",
+            "sizes": "1918x1078",
+            "type": "image/png",
+            "form_factor": "wide"
+        },
+        {
+            "src": "/assets/images/pwa-mobile.png",
+            "sizes": "594x943",
+            "type": "image/png"
+        }
+    ]
+}

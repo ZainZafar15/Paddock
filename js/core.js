@@ -263,6 +263,9 @@ function buildChrome() {
                 <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme">
                     <span id="theme-icon" aria-hidden="true">☀</span>
                 </button>
+                <button class="install-btn" id="install-btn" type="button" hidden>
+                    <span aria-hidden="true">↓</span> Install App
+                </button>
                 <button class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span></button>
             </div>
         </div>`;
@@ -303,6 +306,7 @@ function buildChrome() {
 
     initTheme();
     initSearch();
+    initPWAInstall();
 }
 
 function initTheme() {
@@ -436,4 +440,51 @@ function createPicker(root, { types, placeholder, onPick }) {
     return { set(name) { input.value = name; } };
 }
 
-document.addEventListener("DOMContentLoaded", buildChrome);
+/* ---------- PWA installation ---------- */
+let deferredInstallPrompt = null;
+
+function initPWAInstall() {
+    const installBtn = document.querySelector("#install-btn");
+
+    if (!installBtn) return;
+
+    window.addEventListener("beforeinstallprompt", event => {
+        event.preventDefault();
+        deferredInstallPrompt = event;
+
+        installBtn.hidden = false;
+    });
+
+    installBtn.addEventListener("click", async () => {
+        if (!deferredInstallPrompt) return;
+
+        deferredInstallPrompt.prompt();
+
+        await deferredInstallPrompt.userChoice;
+
+        deferredInstallPrompt = null;
+        installBtn.hidden = true;
+    });
+
+    window.addEventListener("appinstalled", () => {
+        deferredInstallPrompt = null;
+        installBtn.hidden = true;
+    });
+}
+
+function registerServiceWorker() {
+    if (!("serviceWorker" in navigator)) return;
+
+    navigator.serviceWorker.register("/service-worker.js")
+        .then(registration => {
+            console.log("Paddock Service Worker registered:", registration.scope);
+        })
+        .catch(error => {
+            console.error("Paddock Service Worker registration failed:", error);
+        });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    buildChrome();
+    registerServiceWorker();
+});
