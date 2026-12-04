@@ -443,11 +443,43 @@ function createPicker(root, { types, placeholder, onPick }) {
 /* ---------- PWA installation ---------- */
 let deferredInstallPrompt = null;
 
+
 function initPWAInstall() {
     const installBtn = document.querySelector("#install-btn");
 
     if (!installBtn) return;
 
+    // Detect iPhone and iPad
+    const isIOS =
+        /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+    // Check whether Paddock is already installed
+    const isInstalled =
+        window.navigator.standalone === true ||
+        window.matchMedia("(display-mode: standalone)").matches;
+
+    if (isInstalled) return;
+
+    // iPhone/iPad installation instructions
+    if (isIOS) {
+        installBtn.innerHTML = '<span aria-hidden="true">↓</span> Add to Home Screen';
+        installBtn.hidden = false;
+
+        installBtn.addEventListener("click", () => {
+            alert(
+                "To install Paddock on your iPhone:\n\n" +
+                "1. Tap the Share button in Safari.\n" +
+                "2. Select 'Add to Home Screen'.\n" +
+                "3. Tap 'Add' to confirm.\n\n" +
+                "Paddock will then appear on your Home Screen!"
+            );
+        });
+
+        return;
+    }
+
+    // Android and desktop installation
     window.addEventListener("beforeinstallprompt", event => {
         event.preventDefault();
         deferredInstallPrompt = event;
@@ -471,6 +503,7 @@ function initPWAInstall() {
         installBtn.hidden = true;
     });
 }
+
 
 function registerServiceWorker() {
     if (!("serviceWorker" in navigator)) return;
